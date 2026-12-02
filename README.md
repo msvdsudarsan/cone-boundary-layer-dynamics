@@ -20,7 +20,7 @@ All figures are drawn without background grids or shading (hatching marks region
 
 Run: `python3 worked_example.py` then `python3 worked_example_figure.py` (NumPy, SciPy, Matplotlib).
 
-**Release v1.6.0** (this release) adds the dimensional worked example and the journal-format figures; its version DOI is listed on the Zenodo record below. The previous release, v1.5.0, remains available at https://doi.org/10.5281/zenodo.22834618.
+**Zenodo DOI for this release (v1.6.0):** https://doi.org/10.5281/zenodo.24753327 (adds the dimensional worked example and the journal-format figures). The previous release, v1.5.0, remains available at https://doi.org/10.5281/zenodo.22834618.
 
 **Zenodo concept DOI (all versions, resolves to the latest):** https://doi.org/10.5281/zenodo.22070673
 
@@ -107,7 +107,7 @@ Requires Python 3 with numpy, scipy and matplotlib. Tested with Python 3.12.3, n
 [dataset] S.V.D.S. Madhyannapu, K.G.R. Deepthi, K. Subbarao, A. Kiran Kumar,
 G. Ravi, N. Gouthami, cone-boundary-layer-dynamics: reproducibility
 code and numerical verification data, Zenodo, 2026.
-https://doi.org/10.5281/zenodo.22070673
+https://doi.org/10.5281/zenodo.24753327
 
 ## Companion manuscript
 
