@@ -196,12 +196,12 @@ log(f" apparent Nu exponent between Pr=500 and 2000: "
     f"{np.log(prrows[_i][2]/prrows[_j][2])/np.log(2000/500):.3f}")
 
 pr = np.array(prrows)
-fig, ax = plt.subplots(1, 2, figsize=(7.6, 3.0))
+fig, ax = plt.subplots(1, 2, figsize=(6.89, 3.0))
 ax[0].plot(pr[:, 0], pr[:, 2], 'o-', color='tab:red', ms=4, label='computed Nu')
 ax[0].plot(pr[:, 0], pr[:, 3], '--', color='tab:blue', label=r'upper bound $1/\mathrm{Bi}_K$')
 ax[0].plot(pr[:, 0], pr[:, 1], ':', color='k', lw=1.6, label=r'lower bound $[8/(\mathrm{Pr}A_4S)+\mathrm{Bi}_K]^{-1}$')
 ax[0].set_xscale('log'); ax[0].set_xlabel('Pr'); ax[0].set_ylabel('Nu')
-ax[0].set_title('(a) series-resistance bounds against Pr', fontsize=9)
+ax[0].text(0.03, 0.94, '(a)', transform=ax[0].transAxes, fontsize=9, va='top')
 ax[0].legend(fontsize=7, loc='lower right', frameon=False)
 Prs = np.logspace(np.log10(6.2), np.log10(2000), 200)
 Bi = BI_REF
@@ -209,13 +209,13 @@ ax[1].loglog(pr[:, 0], (pr[:, 3]-pr[:, 2]), 'o-', color='tab:red', ms=4, label=r
 conv = Prs*P0['A4']*P0['S']/8
 ax[1].loglog(Prs, 1/Bi - 1/(1/conv+Bi), '--', color='tab:blue', label='proved bound on the defect')
 ax[1].set_xlabel('Pr'); ax[1].set_ylabel('distance from the interfacial ceiling')
-ax[1].set_title('(b) defect against the proved bound', fontsize=9)
+ax[1].text(0.03, 0.06, '(b)', transform=ax[1].transAxes, fontsize=9, va='bottom')
 ax[1].legend(fontsize=7, frameon=False)
-for a_ in ax: a_.grid(alpha=0.3, which='both')
+pass  # no background grid
 fig.tight_layout(); fig.savefig('figures/fig7_nusselt_ceiling.pdf'); fig.savefig('figures/fig7_nusselt_ceiling.png', dpi=200)
 plt.close(fig)
 
-fig, ax = plt.subplots(figsize=(6.4, 4.0))
+fig, ax = plt.subplots(figsize=(6.71, 4.0))
 vw = np.logspace(-6, 2, 300)
 for Lam, ls in [(0.01, ':'), (1.0, '-'), (100.0, ':')]:
     lK = 2*Lam*kf/(vw*rc_thnf)
@@ -223,14 +223,14 @@ for Lam, ls in [(0.01, ':'), (1.0, '-'), (100.0, ':')]:
     yl = 3e-4
     ax.text(2*Lam*kf/(yl*rc_thnf)*1.3, yl*1.3, rf'$\Lambda={Lam:g}$', fontsize=7.5, rotation=-38,
             ha='left', va='bottom')
-ax.axhspan(3e-9, 12e-9, color='tab:green', alpha=0.25, lw=0)
+ax.axhspan(3e-9, 12e-9, facecolor='none', edgecolor='tab:green', hatch='\\\\\\\\', lw=0)
 ax.text(1.5e-6, 1.6e-8, 'molecular Kapitza lengths, TDTR (3-12 nm)', fontsize=7, color='darkgreen')
-ax.axhspan(4.2e-6, 1.5e-4, color='tab:orange', alpha=0.18, lw=0)
-ax.text(1.5e-6, 1.0e-5, 'apparent lengths from\nmicroscale experiments (4-150 $\\mu$m)', fontsize=7, color='saddlebrown')
+ax.axhspan(4.2e-6, 1.5e-4, facecolor='none', edgecolor='tab:orange', hatch='////', lw=0)
+ax.text(1.5e-6, 6.0e-6, 'apparent lengths,\nmicroscale experiments\n(4-150 $\\mu$m)', fontsize=7, color='saddlebrown', bbox=dict(facecolor='white', edgecolor='none', pad=1.0))
 for c, mk in [(0.1, 's'), (1.0, 'o'), (10.0, '^')]:
     lK = BI_REF/np.sqrt(8*c/nu_f); v = P0['S']*np.sqrt(nu_f*c/2)
     ax.loglog(v, lK, mk, color='tab:red', ms=6, label=rf'$c={c:g}\,\mathrm{{s}}^{{-1}}$')
-ax.fill_between(vw, 2*1.0*kf/(vw*rc_thnf), 1e-2, color='tab:blue', alpha=0.07, lw=0)
+pass  # the Lambda>1 region is marked by the Lambda=1 line and its label
 ax.text(2e0, 3e-3, 'interface-limited ' + r'($\Lambda>1$)', fontsize=7.5, color='navy', ha='center')
 ax.text(1e-4, 3e-8, 'convection-limited ' + r'($\Lambda<1$)', fontsize=7.5, color='navy', ha='center')
 ax.set_xlim(1e-6, 1e2); ax.set_ylim(1e-9, 1e-2)
@@ -238,7 +238,7 @@ ax.set_xlabel(r'wall suction velocity $|v_w|$ (m s$^{-1}$)')
 ax.set_ylabel(r'wall Kapitza length $\ell_K$ (m)')
 leg = ax.legend(fontsize=7, loc='upper left', bbox_to_anchor=(1.01, 1.0), frameon=False,
                 title='$L_2=0.2$, $S=1$', title_fontsize=7)
-ax.set_title(r'Regime map, $\Lambda=\ell_K(\rho c_p)_{thnf}|v_w|/(2k_f)$', fontsize=9)
+pass  # no title inside the artwork
 fig.tight_layout(); fig.savefig('figures/fig8_regime_map.pdf'); fig.savefig('figures/fig8_regime_map.png', dpi=200)
 plt.close(fig)
 log("\nwrote figures/fig7_nusselt_ceiling.pdf and figures/fig8_regime_map.pdf")

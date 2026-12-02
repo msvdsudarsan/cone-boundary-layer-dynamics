@@ -1,0 +1,16 @@
+{
+  "title": "cone-boundary-layer-dynamics: reproducibility code and numerical verification data",
+  "upload_type": "software",
+  "description": "Python code and numerical data that reproduce every table and figure of the manuscript \"Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone\", including the dimensional worked example.",
+  "creators": [
+    {"name": "Madhyannapu, Sri Venkata Durga Sudarsan", "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University)", "orcid": "0009-0001-2126-6428"},
+    {"name": "Deepthi, K.G.R.", "affiliation": "Vishnu Institute of Technology", "orcid": "0000-0001-6029-7617"},
+    {"name": "Subbarao, Kankipati", "affiliation": "Dr. RVR NRI Institute of Technology (Deemed to be University)", "orcid": "0009-0000-3953-2950"},
+    {"name": "Kiran Kumar, A.", "affiliation": "S.R.K.R. Engineering College", "orcid": "0009-0003-2097-7249"},
+    {"name": "Ravi, G.", "affiliation": "Malla Reddy Engineering College and Management Sciences", "orcid": "0009-0007-0983-633X"},
+    {"name": "Gouthami, Nimmala", "affiliation": "Malla Reddy Engineering College and Management Sciences", "orcid": "0009-0009-1047-1619"}
+  ],
+  "license": "MIT",
+  "version": "v1.6.0",
+  "keywords": ["Kapitza resistance", "ternary nanofluid", "stretching cone", "boundary layer", "heat-flux bounds"]
+}

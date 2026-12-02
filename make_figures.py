@@ -60,7 +60,7 @@ for i, Q in enumerate(Qv):
         rp[i] = re[i]
         im[i] = np.sqrt(-D) / (8*P['A5Rd'])
 
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+fig, axs = plt.subplots(1, 2, figsize=(6.89, 3.0))
 ax = axs[0]
 ax.plot(re, im, 'o', color='tab:blue', ms=2, markevery=6)
 ax.plot(re, -im, 'o', color='tab:blue', ms=2, markevery=6)
@@ -69,22 +69,22 @@ ax.plot(rp, -im, 'x', color='tab:red', ms=3, markevery=6)
 ax.plot(-P['Pr']*P['A4']*finf/(8*P['A5Rd']), 0, '*', color='k', ms=12,
         label='collision at $Q=Q_c$')
 ax.set_xlabel(r'Re $m_\theta$'); ax.set_ylabel(r'Im $m_\theta$')
-ax.set_title('(a) eigenvalue loci as Q increases'); ax.legend(fontsize=7, loc='upper left')
-ax.grid(alpha=0.3)
+ax.text(0.03, 0.94, '(a)', transform=ax.transAxes, fontsize=9, va='top'); ax.legend(fontsize=7, loc='lower left')
+
 
 ax = axs[1]
-ax.plot(Qv, re, color='tab:blue', lw=1.3, label=r'Re $m_\theta^-$')
+ax.plot(Qv, re, ':', color='tab:blue', lw=1.8, label=r'Re $m_\theta^-$')
 ax.plot(Qv, rp, color='tab:red', lw=1.3, label=r'Re $m_\theta^+$')
 ax.plot(Qv, im, '--', color='0.45', lw=1.1, label=r'Im $m_\theta^+$')
 ax.axvline(Qc, ls='-.', color='0.3', lw=0.8)
 ax.set_xlabel('Q'); ax.set_ylabel('eigenvalue')
-ax.set_title('(b) real and imaginary parts'); ax.legend(fontsize=7, loc='lower left')
-ax.grid(alpha=0.3)
+ax.text(0.03, 0.94, '(b)', transform=ax.transAxes, fontsize=9, va='top'); ax.legend(fontsize=7, loc='lower left')
+
 fig.tight_layout()
 save(fig, "fig1_thermal_eigenloci")
 
 # ---------------------------------------------------------------- Figure 2
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+fig, axs = plt.subplots(1, 2, figsize=(6.89, 3.0))
 for pane, (Q, ttl) in enumerate([(0.05, r'(a) Q=0.05 $<Q_c$: stable node'),
                                   (0.25, r'(b) Q=0.25 $>Q_c$: stable spiral')]):
     A = np.array([[0, 1], [-P['Pr']*Q/(4*P['A5Rd']), -P['Pr']*P['A4']*finf/(4*P['A5Rd'])]])
@@ -107,7 +107,7 @@ for pane, (Q, ttl) in enumerate([(0.05, r'(a) Q=0.05 $<Q_c$: stable node'),
     ax.axhline(0, ls=':', color='0.3', lw=0.7)
     ax.axvline(0, ls='-.', color='0.3', lw=0.7)
     ax.set_xlabel(r'$\theta$'); ax.set_ylabel(r'$d\theta/d\eta$')
-    ax.set_title(ttl); ax.grid(alpha=0.3)
+    ax.text(0.03, 0.94, ttl[:3], transform=ax.transAxes, fontsize=9, va='top')
 fig.tight_layout()
 save(fig, "fig2_local_phase_portraits")
 
@@ -118,16 +118,16 @@ fv = np.array([r[1] if r[1] is not None else np.nan for r in t3])
 qv = np.array([r[2] if r[2] is not None else np.nan for r in t3])
 g = ~np.isnan(qv)
 
-fig, ax = plt.subplots(figsize=(5.2, 3.6))
-ax.fill_between(Sv[g], 0, qv[g], color=(.83, .88, .95))
+fig, ax = plt.subplots(figsize=(6.79, 4.6))
+ax.fill_between(Sv[g], 0, qv[g], facecolor='none', edgecolor='0.55', hatch='///', lw=0)
 ax.plot(Sv[g], qv[g], color='tab:red', lw=1.8, label=r'$Q_c(S)$: node$\to$spiral')
 ax.plot(1.0, 0.05, 'o', color='tab:blue', ms=7, label='reference state (1.0, 0.05)')
 ax.plot(-0.5, 0.10, 'x', color='k', ms=10, mew=2.5, label='original case (-0.5, 0.10)')
 ax.axvline(0, ls='-.', color='0.3', lw=0.8)
 ax.set_xlabel('suction parameter S'); ax.set_ylabel('heat-source parameter Q')
-ax.set_title('Spectral admissibility map in the (S, Q) plane')
+pass  # no title inside the artwork
 ax.legend(fontsize=7, loc='upper left')
-ax.grid(alpha=0.3)
+
 fig.tight_layout()
 save(fig, "fig3_spectral_admissibility")
 
@@ -141,19 +141,19 @@ for phi in phis:
     qcvals.append(Pp['Pr']*Pp['A4']**2*s['finf']**2 / (16*Pp['A5Rd']))
 fvals, qcvals = np.array(fvals), np.array(qcvals)
 
-fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+fig, axs = plt.subplots(1, 2, figsize=(6.89, 3.0))
 ax = axs[0]
 ax.plot(phis, qcvals, color='tab:red', lw=1.6)
 ax.plot(0.10, Qc, 'o', color='tab:blue', ms=7, label=f'reference (0.10, {Qc:.6f})')
 ax.set_xlabel(r'$\varphi_1=\varphi_2=\varphi_3$'); ax.set_ylabel(r'$Q_c$')
-ax.set_title(r'(a) $Q_c$ against equal nanoparticle loading')
-ax.legend(fontsize=7); ax.grid(alpha=0.3)
+ax.text(0.03, 0.94, '(a)', transform=ax.transAxes, fontsize=9, va='top')
+ax.legend(fontsize=7)
 ax = axs[1]
 ax.plot(phis, fvals, color='tab:blue', lw=1.6)
 ax.plot(0.10, finf, 'o', color='tab:red', ms=7)
 ax.set_xlabel(r'$\varphi_1=\varphi_2=\varphi_3$'); ax.set_ylabel(r'$f_\infty$')
-ax.set_title('(b) far-field entrainment against loading')
-ax.grid(alpha=0.3)
+ax.text(0.03, 0.94, '(b)', transform=ax.transAxes, fontsize=9, va='top')
+
 fig.tight_layout()
 save(fig, "fig4_loading_robustness")
 
@@ -168,7 +168,7 @@ lam2, fpp2, finf2 = branch[-1]
 t_cross = (0.0 - finf1) / (finf2 - finf1)
 lam_c = lam1 + t_cross * (lam2 - lam1)
 fpp_c = fpp1 + t_cross * (fpp2 - fpp1)
-fig, axs = plt.subplots(1, 2, figsize=(8.0, 3.2))
+fig, axs = plt.subplots(1, 2, figsize=(6.89, 3.0))
 ax = axs[0]
 ax.plot(branch[:, 0], branch[:, 1], color='tab:red', lw=1.8, label='branch')
 ax.plot(branch[0, 0], branch[0, 1], 'o', color='tab:blue', ms=7, label=r'baseline $\lambda=0.2$')
@@ -177,28 +177,28 @@ ax.plot(lam_c, fpp_c, 's', color='k', ms=7,
 ax.axvline(-0.46252, ls='--', color='tab:green', lw=1.0,
            label=r'projected $\lambda_c=-0.46252\pm0.00002$')
 ax.set_xlabel(r'$\lambda$'); ax.set_ylabel(r"$f''(0)$")
-ax.set_title(r"(a) solution branch in the $(\lambda, f''(0))$ plane")
-ax.legend(fontsize=7); ax.grid(alpha=0.3)
+ax.text(0.03, 0.06, '(a)', transform=ax.transAxes, fontsize=9, va='bottom')
+ax.legend(fontsize=7)
 ax = axs[1]
 ax.plot(branch[:, 0], branch[:, 2], color='tab:red', lw=1.8)
 ax.plot(lam_c, 0.0, 's', color='k', ms=7, zorder=5)
 ax.axhline(0, ls=':', color='0.3', lw=0.8)
 ax.axvline(-0.46252, ls='--', color='tab:green', lw=1.0)
 ax.set_xlabel(r'$\lambda$'); ax.set_ylabel(r'$f_\infty$')
-ax.set_title(r'(b) entrainment $f_\infty$ along branch')
-ax.grid(alpha=0.3)
+ax.text(0.03, 0.94, '(b)', transform=ax.transAxes, fontsize=9, va='top')
+
 fig.tight_layout()
 save(fig, "fig5_continuation_branch")
 
 # ---------------------------------------------------------------- Figure 6 (schematic, no data)
 # Qualitative sketch only. Both profiles decrease monotonically from the wall,
 # consistent with the positivity/monotonicity theorem of the manuscript.
-fig, ax = plt.subplots(figsize=(5.2, 3.4))
+fig, ax = plt.subplots(figsize=(6.79, 4.4))
 eta = np.linspace(0, 6, 600)
 th_noslip = 0.72*np.exp(-eta/0.16) + 0.28*np.exp(-eta/1.6)
 th0 = 0.80
 th_slip = th0*(0.62*np.exp(-eta/0.22) + 0.38*np.exp(-eta/1.6))
-ax.axvspan(0, 0.6, color=(.9, .93, .98))
+ax.axvline(0.6, ls='-.', color='0.5', lw=0.8)  # edge of the inner layer (outline only, no fill)
 ax.axhline(1.0, ls=':', color='0.55', lw=0.8)
 ax.plot(eta, th_noslip, '--', color='0.35', lw=1.3, label=r'no thermal slip: $\theta(0)=1$')
 ax.plot(eta, th_slip, color='tab:blue', lw=1.7,
@@ -213,7 +213,7 @@ ax.text(0.62, 0.52, 'thickness:\n' + r'$O(\varepsilon^{1/2})$ without suction' +
         + r'$O(\varepsilon)$ with suction $S>0$ (this work)', fontsize=7, ha='left')
 ax.text(3.6, -0.10, 'outer region', fontsize=7, ha='center')
 ax.set_xlabel(r'$\eta$'); ax.set_ylabel(r'$\theta$')
-ax.set_title(r'Thermal boundary layer at high Pr, $\varepsilon=1/\mathrm{Pr}$ (schematic, not to scale)', fontsize=8.5)
+pass  # no title inside the artwork
 ax.set_ylim(-0.17, 1.12); ax.set_xlim(-0.05, 6)
 ax.set_xticks([]); ax.set_yticks([0, 1])
 ax.legend(fontsize=7, loc='upper right', bbox_to_anchor=(1.0, 0.80), frameon=False)
