@@ -1,3 +1,7 @@
+# Code for the manuscript "Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone"
+# submitted to Thermophysics and Aeromechanics.
+# Repository: https://github.com/msvdsudarsan/cone-boundary-layer-dynamics
+# Archived release (Zenodo): https://doi.org/10.5281/zenodo.24753327
 """Figure for the dimensional worked example: (a) temperature excess profile of the
 main case (3 vol%, l_K=12 nm, c=1 s^-1, lambda=1, S=1); (b) wall heat flux against
 total loading at the same dimensional inputs, with the suction-exact and lower-bound fluxes."""

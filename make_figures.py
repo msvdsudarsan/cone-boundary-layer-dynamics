@@ -1,3 +1,7 @@
+# Code for the manuscript "Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone"
+# submitted to Thermophysics and Aeromechanics.
+# Repository: https://github.com/msvdsudarsan/cone-boundary-layer-dynamics
+# Archived release (Zenodo): https://doi.org/10.5281/zenodo.24753327
 """
 Generate publication-quality figures (vector PDF + 1000 DPI PNG) for the
 cone-boundary-layer manuscript, from the verified Python computations in

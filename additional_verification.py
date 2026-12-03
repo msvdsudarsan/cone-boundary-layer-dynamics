@@ -1,7 +1,10 @@
+# Code for the manuscript "Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone"
+# submitted to Thermophysics and Aeromechanics.
+# Repository: https://github.com/msvdsudarsan/cone-boundary-layer-dynamics
+# Archived release (Zenodo): https://doi.org/10.5281/zenodo.24753327
 """
 Independent verification of the structural and numerical results reported in
-"Interfacial Thermal Resistance and Volumetric Heat Capacity Set Wall
-Heat-Flux Bounds in an Aqueous Ternary Nanoparticle Dispersion": the generality
+the manuscript cited in the header above: the generality
 dichotomy (Section 2.4, Proposition 1), the projected far-field condition
 for lambda_c (Section 5.7, Proposition 8), the M=0 center-manifold
 reduction (Section 3.2, Proposition 4), and the variational-sensitivity
@@ -11,7 +14,7 @@ This script is independent of cone_dynamics.py: it does not re-derive the
 reference state, but re-uses the same effective-property ratios (Table 2)
 and reference parameters (S=1, lambda=0.2, M=0.6, L1=0.2) for consistency.
 
-Reproducibility code accompanying the manuscript "Interfacial Thermal Resistance and Volumetric Heat Capacity Set Wall Heat-Flux Bounds in an Aqueous Ternary Nanoparticle Dispersion". See README.md for the full author list and citation
+Reproducibility code accompanying the manuscript "Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone". See README.md for the full author list and citation
 information.
 
 Section, table, proposition and figure numbers used in this file and in the saved

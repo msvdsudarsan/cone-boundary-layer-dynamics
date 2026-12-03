@@ -3,6 +3,9 @@
 Reproducibility code and numerical data for "Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone" (Sri Venkata Durga Sudarsan Madhyannapu, K.G.R. Deepthi,
 Kankipati Subbarao, A. Kiran Kumar, G. Ravi, Nimmala Gouthami), submitted to Thermophysics and Aeromechanics.
 
+**Repository:** https://github.com/msvdsudarsan/cone-boundary-layer-dynamics  
+**Zenodo DOI (this release):** https://doi.org/10.5281/zenodo.24753327
+
 ## Additions in release v1.6.0
 
 This release adds the dimensional worked example of Section 5 of the manuscript:

@@ -1,3 +1,7 @@
+# Code for the manuscript "Interfacial Thermal Resistance and Volumetric Heat Capacity Bound the Wall Heat Flux of an Aqueous Ternary Nanoparticle Dispersion over a Stretching Cone"
+# submitted to Thermophysics and Aeromechanics.
+# Repository: https://github.com/msvdsudarsan/cone-boundary-layer-dynamics
+# Archived release (Zenodo): https://doi.org/10.5281/zenodo.24753327
 """Dimensional worked example: dilute (3 vol%) Cu-Al2O3-TiO2/water dispersion
 over a stretching permeable cone with molecular wall-water Kapitza resistance.
 Solves the full coupled BVP (lambda>0) with RK4 shooting and scipy solve_bvp,
